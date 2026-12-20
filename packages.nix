@@ -21,14 +21,11 @@
     pulseaudio
     zathura
 
-    ##### tui #####
+    ####### tui #######
     btop
     #nix-tree
-    #yazi
     neovim
     tdf
-    #ncspot
-    #myx
     concord-tui
     goog
     cbonsai
@@ -57,21 +54,15 @@
     unzip
 
     ####### terminal #######
-    # alacritty
     foot
     tmux
     grc
-
-    ##### fish ######
-    fishPlugins.grc
-    fishPlugins.pure
 
     ###### networking ######
     wireguard-tools
 
     ####### ui #######
     # qutebrowser # vimium works better sadly qwq
-    # cinny-desktop
     anki
     obsidian
 
@@ -85,8 +76,6 @@
     imagemagick
     imv
     aseprite
-    #blender
-    #blockbench
     ffmpeg
     yt-dlp
     davinci-resolve

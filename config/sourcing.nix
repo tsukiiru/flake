@@ -6,6 +6,7 @@
     ".config/foot".source = ./foot;
     ".config/mako".source = ./mako;
     ".config/mango".source = ./mango;
-    # add mango here too after it's half completed
+    ".config/rofi".source = ./rofi;
+    ".config/btop".source = ./btop;
   };
 }

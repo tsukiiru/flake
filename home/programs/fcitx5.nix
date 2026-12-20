@@ -18,7 +18,7 @@
           "Groups/0/Items/2".Name = "unikey";
         };
         globalOptions = {
-          ActiveByDefault = true;
+          Behaviour.ActiveByDefault = true;
         };
       };
       ignoreUserConfig = true;
