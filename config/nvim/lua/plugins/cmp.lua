@@ -1,7 +1,8 @@
 return {
 	{
 		"saghen/blink.cmp",
-		event = { "BufReadPost", "BufNewFile" },
+		-- why tf does this load on start.
+		event = { "BufReadPre", "BufNewFile" },
 		dependencies = { "onsails/lspkind.nvim" },
 
 		version = "1.*",
@@ -46,7 +47,6 @@ return {
 				documentation = { auto_show = true, auto_show_delay_ms = 0 },
 				trigger = { show_on_keyword = true },
 				list = {
-
 					selection = { preselect = true, auto_insert = true },
 				},
 				ghost_text = { enabled = true, show_with_menu = true },
@@ -61,10 +61,10 @@ return {
 
 		opts_extend = { "sources.default" },
 	},
+
 	--- bring your auto complete menu to life :D
 	{
 		"xzbdmw/colorful-menu.nvim",
-
 		event = { "BufReadPost", "BufNewFile" },
 	},
 }

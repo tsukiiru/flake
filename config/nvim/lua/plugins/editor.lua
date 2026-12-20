@@ -1,6 +1,7 @@
 return {
 	{
 		"nvim-mini/mini.pairs",
+		event = "InsertEnter",
 		opts = {
 			modes = { insert = true, command = true, terminal = false },
 			skip_next = [=[[%w%%%'%[%"%.%`%$]]=],
@@ -8,13 +9,12 @@ return {
 			skip_unbalanced = true,
 			markdown = true,
 		},
-		event = "InsertEnter",
 	},
 
 	{
 		"folke/ts-comments.nvim",
 		opts = {},
-		event = "VeryLazy",
+		event = { "BufNewFile", "BufReadPost" },
 	},
 
 	{
@@ -81,6 +81,7 @@ return {
 
 	{
 		"folke/trouble.nvim",
+		lazy = true,
 		cmd = { "Trouble" },
 		opts = {
 			modes = {
@@ -136,8 +137,7 @@ return {
 	-- inline diagnostic
 	{
 		"rachartier/tiny-inline-diagnostic.nvim",
-		event = "VeryLazy",
-		priority = 1000,
+		event = "BufReadPost",
 		config = function()
 			require("tiny-inline-diagnostic").setup()
 			vim.diagnostic.config({ virtual_text = false })

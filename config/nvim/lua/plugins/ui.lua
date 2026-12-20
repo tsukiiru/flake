@@ -1,9 +1,13 @@
 return {
 	--- animations
-	{ "sphamba/smear-cursor.nvim", opts = {
-		cursor_color = "none",
-		hide_target_hack = true,
-	} },
+	{
+		"sphamba/smear-cursor.nvim",
+		event = { "VimEnter" },
+		opts = {
+			cursor_color = "none",
+			hide_target_hack = true,
+		},
+	},
 
 	-- dashboard
 	{
@@ -47,12 +51,12 @@ return {
 							action = "Telescope find_files",
 							key = "f",
 						},
-						{ icon = "  ", desc = "mason", group = "shortcut_4", action = "Mason", key = "m" },
+						--	{ icon = "  ", desc = "mason", group = "shortcut_4", action = "Mason", key = "m" },
 						{ icon = "󰠜 ", desc = "quit", group = "shortcut_3", action = "qa", key = "q" },
 					},
 					footer = {
 						"",
-						"   don't forget to stay hydrated! :3",
+						"   wrooof woof!! :3",
 					},
 				},
 			})
@@ -62,7 +66,7 @@ return {
 			vim.api.nvim_set_hl(0, "shortcut_1", { fg = "#9ccfd8" })
 			vim.api.nvim_set_hl(0, "shortcut_2", { fg = "#ebbcba" })
 			vim.api.nvim_set_hl(0, "shortcut_3", { fg = "#eb6f92" })
-			vim.api.nvim_set_hl(0, "shortcut_4", { fg = "#c4a7e7" })
+			-- vim.api.nvim_set_hl(0, "shortcut_4", { fg = "#c4a7e7" })
 		end,
 	},
 
@@ -184,18 +188,19 @@ return {
 
 	{
 		"j-hui/fidget.nvim",
+		event = { "BufReadPost", "BufNewFile" },
 		opts = {},
 	},
 
-	-- nvimtree
 	{
 		"nvim-tree/nvim-tree.lua",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
+		keys = {
+			{ "<leader>e", ":NvimTreeToggle <CR>" },
+		},
 
 		config = function()
 			require("nvim-tree").setup()
-
-			vim.keymap.set("n", "<leader> e", ":NvimTreeToggle <CR>")
 
 			vim.api.nvim_set_hl(0, "NvimTreeFolderName", { bold = true })
 			vim.api.nvim_set_hl(0, "NvimTreeOpenedFolderName", { bold = true })
@@ -204,7 +209,6 @@ return {
 
 	{
 		"nvim-mini/mini.icons",
-		lazy = true,
 		opts = {
 			file = {
 				[".keep"] = { glyph = "󰊢", hl = "MiniIconsGrey" },
@@ -289,5 +293,9 @@ return {
 		config = function()
 			require("mini.animate").setup()
 		end,
+	},
+
+	{
+		"folke/which-key.nvim",
 	},
 }

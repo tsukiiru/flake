@@ -1,26 +1,10 @@
 return {
 	{
-		"mason-org/mason.nvim",
-		config = function()
-			require("mason").setup()
-		end,
-	},
-
-	{
-		"mason-org/mason-lspconfig.nvim",
-		dependencies = { "mason-org/mason.nvim" },
-		config = function()
-			require("mason-lspconfig").setup({
-				ensure_installed = {},
-			})
-		end,
-	},
-
-	{
 		"neovim/nvim-lspconfig",
-		event = { "BufReadPost", "BufNewFile" },
+		event = { "BufReadPre", "BufNewFile" },
 		dependencies = { "saghen/blink.cmp" },
 
+		--[[
 		vim.lsp.config("*", {
 			capabilities = vim.tbl_deep_extend(
 				"force",
@@ -35,7 +19,7 @@ return {
 				}
 			),
 		}),
-
+    ]]
 		vim.lsp.config("clangd", {
 			filetypes = {
 				"c",

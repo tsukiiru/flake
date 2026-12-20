@@ -57,16 +57,21 @@ in
   };
 
   time.timeZone = "Asia/Ho_Chi_Minh";
-  security.polkit.enable = true;
+
+  security = {
+    polkit.enable = true;
+    rtkit.enable = true;
+  };
 
   services = {
     gnome.gnome-keyring.enable = true;
     pipewire = {
       enable = true;
+      alsa.enable = true;
       pulse.enable = true;
     };
     flatpak.enable = false;
-    getty.autologinUser = "tsuki";
+    getty.autologinUser = "aru";
     xserver.videoDrivers = [ "nvidia" ];
   };
 
@@ -104,22 +109,18 @@ in
     };
   };
 
-  i18n.inputMethod = {
-    type = "fcitx5";
-    enable = true;
-    fcitx5.addons = with pkgs; [
-      qt6Packages.fcitx5-configtool
-      qt6Packages.fcitx5-unikey
-      fcitx5-bamboo
-      fcitx5-mozc
-      fcitx5-tokyonight
-    ];
-  };
+  i18n.inputMethod.fcitx5.addons = with pkgs; [
+    qt6Packages.fcitx5-configtool
+    qt6Packages.fcitx5-unikey
+    fcitx5-bamboo
+    fcitx5-mozc
+    fcitx5-tokyonight
+  ];
 
   xdg.portal.enable = true;
 
   users = {
-    users.tsuki = {
+    users.aru = {
       isNormalUser = true;
       extraGroups = [
         "wheel"
