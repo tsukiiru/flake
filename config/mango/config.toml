@@ -3,7 +3,7 @@ exec_once = [
   "swaybg -i $(cat $HOME/.cache/wp) -m fill",
   "wl-paste --type image --watch cliphist store",
   "wl-paste --type text --watch cliphist store",
-  "fcitx5",
+  "/run/current-system/sw/bin/fcitx5",
   "mako",
 ]
 

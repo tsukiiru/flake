@@ -78,12 +78,7 @@ in
   environment = {
     variables = {
       EDITOR = "nvim";
-      FZF_DEFAULT_OPTS = "\
---color=bg+:#1D2428,bg:#1D2428,spinner:#AFDFE6,hl:#AFDFE6 \
---color=fg:#F8F9E8,header:#AFDFE6,info:#96B4AA,pointer:#F7A182 \
---color=marker:#F5D098,fg+:#F8F9E8,prompt:#F3C0E5,hl+:#AFDFE6 \
---color=selected-bg:#3D494D \
---color=border:#2D393D,label:#F8F9E8";
+      FZF_DEFAULT_OPTS = "--color=bg+:#1D2428,bg:#1D2428,spinner:#AFDFE6,hl:#AFDFE6,fg:#F8F9E8,header:#AFDFE6,info:#96B4AA,pointer:#F7A182,marker:#F5D098,fg+:#F8F9E8,prompt:#F3C0E5,hl+:#AFDFE6,selected-bg:#3D494D,border:#2D393D,label:#F8F9E8"; # isn't this beautiful <3
     };
     sessionVariables = rec {
       XDG_BIN_HOME = "$HOME/.local/bin";
@@ -115,13 +110,15 @@ in
     };
   };
 
-  i18n.inputMethod.fcitx5.addons = with pkgs; [
-    qt6Packages.fcitx5-configtool
-    qt6Packages.fcitx5-unikey
-    fcitx5-bamboo
-    fcitx5-mozc
-    fcitx5-tokyonight
-  ];
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5.addons = with pkgs; [
+      qt6Packages.fcitx5-configtool
+      fcitx5-bamboo
+      fcitx5-mozc
+    ];
+  };
 
   xdg.portal.enable = true;
 
