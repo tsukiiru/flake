@@ -18,21 +18,20 @@ height=100
 outer-margin=0
 margin=10
 padding=5
-border-size=1
+border-size=2
 border-color=#374145
 border-radius=0
-progress-color=over #5588AAFF
+progress-color=over #6f8788
 
-icons=0
+icons=1
 max-icon-size=64
 markup=1
-# allow actions notifs
 actions=1
 history=1
 format=%s\n%b
 
 text-alignment=left
-default-timeout=200
+default-timeout=2000
 ignore-timeout=0
 group-by=none
 max-visible=5
@@ -43,7 +42,7 @@ anchor=top-right
 [app-name=wp-vol]
 layer=overlay
 history=0
-anchor=top-center
+anchor=top-left
 group-by=app-name
 format=%s\n%b
 

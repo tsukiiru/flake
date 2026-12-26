@@ -28,6 +28,8 @@ in
         "nvidia-kernel-modules"
         "davinci-resolve"
         "obsidian"
+        "steam"
+        "steam-unwrapped"
       ];
     nvidia.acceptLicense = true;
   };
@@ -104,7 +106,7 @@ in
     '';
     fish.enable = true;
     steam = {
-      enable = false;
+      enable = true;
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
     };
