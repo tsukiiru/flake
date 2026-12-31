@@ -1,6 +1,10 @@
-{ lib, inputs, ... }:
+{ lib, username, ... }:
 {
-  imports = import ./home/imports.nix { inherit inputs; } ++ [ ./home/portals.nix ];
+  imports =
+    builtins.map (x: "/home/${username}/flake/home/" + x) (builtins.attrNames (builtins.readDir ./home))
+    ++ [
+      ./home/xdg.nix
+    ];
 
   nixpkgs.config.allowUnfreePredicate =
     pkg:
@@ -11,8 +15,8 @@
     ];
 
   home = {
-    username = "aru";
-    homeDirectory = "/home/aru";
+    inherit username;
+    homeDirectory = "/home/${username}";
     stateVersion = "25.05";
   }
   // import ./config/sourcing.nix { };

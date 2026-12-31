@@ -87,7 +87,11 @@ dwindle_preserve_split = 0
 monocle_tab_mode = 1
 monocle_no_border = 0
 monocle_no_gap = 0
-monocle_no_radius = 0
+monocle_no_radius = 1
+tab_bar_height = 25
+tab_bar_decorate_corner_radius = 0
+tab_bar_decorate_border_width = 2
+tab_bar_decorate_font_desc = "DepartureMono Nerd Font 11"
 
 # Deck Layout Setting
 deck_tab_mode = 1
@@ -249,10 +253,9 @@ overlay_color = 0xcbe3b3ff
 "SUPER+m" = "spawn,$HOME/.config/mango/scripts/music.sh"
 
 # my keeb doesn't have print key soooooo
-"SHIFT+end" = "spawn,$HOME/.config/mango/scripts/screenshot.sh"
+"NONE+end" = "spawn,$HOME/.config/mango/scripts/screenshot.sh"
 "ALT+end" = "spawn,$HOME/.config/mango/scripts/screenshot.sh region"
 "CTRL+end" = "spawn,$HOME/.config/mango/scripts/screenshot.sh window"
-"CTRL+SHIFT+end" = "spawn,$HOME/.config/mango/scripts/eyedropper.sh"
 
 # layouts: tile,scroller,grid,deck,monocle,center_tile,vertical_tile,vertical_scroller
 [[rule.tag_rule]]

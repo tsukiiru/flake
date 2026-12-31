@@ -1,7 +1,0 @@
-{ inputs, ... }: [
-  ./programs/zen-browser.nix
-  ./programs/nixcord.nix
-  ./programs/fish.nix
-  ./programs/fcitx5.nix
-  ./programs/cliphist.nix
-]

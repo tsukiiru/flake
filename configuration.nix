@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  username,
   ...
 }:
 let
@@ -18,20 +19,22 @@ in
     ./packages.nix
   ];
 
-  nixpkgs.config = {
-    allowUnfreePredicate =
-      pkg:
-      builtins.elem (lib.getName pkg) [
-        "aseprite"
-        "nvidia-x11"
-        "nvidia-settings"
-        "nvidia-kernel-modules"
-        "davinci-resolve"
-        "obsidian"
-        "steam"
-        "steam-unwrapped"
-      ];
-    nvidia.acceptLicense = true;
+  nixpkgs = {
+    config = {
+      allowUnfreePredicate =
+        pkg:
+        builtins.elem (lib.getName pkg) [
+          "aseprite"
+          "nvidia-x11"
+          "nvidia-settings"
+          "nvidia-kernel-modules"
+          "davinci-resolve"
+          "obsidian"
+          "steam"
+          "steam-unwrapped"
+        ];
+      nvidia.acceptLicense = true;
+    };
   };
 
   boot = {
@@ -50,11 +53,11 @@ in
 
   networking = {
     firewall.enable = true;
-    hostName = "aru";
+    hostName = username;
     nameservers = [
       "1.1.1.1"
       "9.9.9.9"
-    ]; # screw you default isp provider >:3
+    ];
     networkmanager.enable = true;
   };
 
@@ -73,14 +76,14 @@ in
       pulse.enable = true;
     };
     flatpak.enable = false;
-    getty.autologinUser = "aru";
+    getty.autologinUser = username;
     xserver.videoDrivers = [ "nvidia" ];
   };
 
   environment = {
     variables = {
-      EDITOR = "nvim";
       FZF_DEFAULT_OPTS = "--color=bg+:#1D2428,bg:#1D2428,spinner:#AFDFE6,hl:#AFDFE6,fg:#F8F9E8,header:#AFDFE6,info:#96B4AA,pointer:#F7A182,marker:#F5D098,fg+:#F8F9E8,prompt:#F3C0E5,hl+:#AFDFE6,selected-bg:#3D494D,border:#2D393D,label:#F8F9E8"; # isn't this beautiful <3
+      EDITOR = "nvim";
     };
     sessionVariables = rec {
       XDG_BIN_HOME = "$HOME/.local/bin";
@@ -93,10 +96,7 @@ in
       enable = true;
       libraries = with pkgs; [ curl ];
     };
-
     mango.enable = true;
-    niri.enable = false;
-
     bash.interactiveShellInit = ''
       if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
         then
@@ -106,7 +106,7 @@ in
     '';
     fish.enable = true;
     steam = {
-      enable = true;
+      enable = false;
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
     };
@@ -115,17 +115,19 @@ in
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
-    fcitx5.addons = with pkgs; [
-      qt6Packages.fcitx5-configtool
-      fcitx5-bamboo
-      fcitx5-mozc
-    ];
+    fcitx5 = {
+      waylandFrontend = true;
+      addons = with pkgs; [
+        fcitx5-bamboo
+        fcitx5-mozc
+      ];
+    };
   };
 
   xdg.portal.enable = true;
 
   users = {
-    users.aru = {
+    users.${username} = {
       isNormalUser = true;
       extraGroups = [
         "wheel"
@@ -149,7 +151,6 @@ in
       powerManagement.enable = false;
       nvidiaSettings = false;
     };
-
   };
 
   nix.settings.experimental-features = [

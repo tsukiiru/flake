@@ -1,6 +1,5 @@
 {
-  description = "a college student's personal flake with pretty much all the necessary stuff";
-
+  description = "arf arf :3";
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-unstable";
     home-manager = {
@@ -19,16 +18,8 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     mangowm = {
       url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    mangobar = {
-      url = "github:mangowm/mangobar";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     goog.url = "github:tsukiiru/goog";
@@ -42,26 +33,30 @@
       ...
     }:
     let
-      system = "x86_64-linux";
+      username = "aru";
+      overlays = with inputs; [
+        goog.overlays.default
+        mangowm.overlays.default
+      ];
     in
     {
-      nixosConfigurations.flake-btw = nixpkgs.lib.nixosSystem {
-        inherit system;
+      nixosConfigurations.${username} = nixpkgs.lib.nixosSystem {
+        specialArgs = {
+          inherit username;
+        };
         modules = [
           {
-            nixpkgs.overlays = [
-              inputs.goog.overlays.default
-              inputs.mangowm.overlays.default
-            ];
+            nixpkgs.overlays = overlays;
           }
           ./configuration.nix
+          (import ./overlays)
           home-manager.nixosModules.home-manager
           {
             home-manager = {
               useGlobalPkgs = false;
               useUserPackages = true;
-              users.aru = import ./home.nix;
-              extraSpecialArgs = { inherit inputs; };
+              users.${username} = import ./home.nix;
+              extraSpecialArgs = { inherit inputs username; };
               backupFileExtension = "backup";
             };
           }

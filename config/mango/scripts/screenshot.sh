@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-
 case "${1:-fullscreen}" in
   window)
     g=$(mmsg get focusing-client | jq -r '"\(.x),\(.y) \(.width)x\(.height)"')
@@ -15,4 +14,4 @@ case "${1:-fullscreen}" in
   *) grim - | wl-copy;;
 esac
 
-notify-send -t 2000 "added screenshot to clipboard!"
+notify-send -t 2000 "captured screenshot to clipboard!"

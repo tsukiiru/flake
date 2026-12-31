@@ -1,7 +1,5 @@
 { ... }: {
   i18n.inputMethod.fcitx5 = {
-    waylandFrontend = true;
-
     settings = {
       inputMethod = {
         GroupOrder."0" = "Default";

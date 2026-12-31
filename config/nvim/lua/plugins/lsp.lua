@@ -4,7 +4,6 @@ return {
 		event = { "BufReadPre", "BufNewFile" },
 		dependencies = { "saghen/blink.cmp" },
 
-		--[[
 		vim.lsp.config("*", {
 			capabilities = vim.tbl_deep_extend(
 				"force",
@@ -19,7 +18,7 @@ return {
 				}
 			),
 		}),
-    ]]
+
 		vim.lsp.config("clangd", {
 			filetypes = {
 				"c",
@@ -57,13 +56,16 @@ return {
 				},
 			},
 		}),
-
+    
 		config = function()
 			if not vim.lsp.is_enabled("clangd") then
 				vim.lsp.enable("clangd", clangd_opts)
 			end
 			if not vim.lsp.is_enabled("rust_analyzer") then
 				vim.lsp.enable("rust_analyzer")
+			end
+      if not vim.lsp.is_enabled("nil_ls") then
+				vim.lsp.enable("nil_ls")
 			end
 		end,
 	},

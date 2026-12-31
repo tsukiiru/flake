@@ -1,5 +1,4 @@
 # i'll tidy this up soon i promise!!! TwT
-
 {
   pkgs,
   ...
@@ -25,8 +24,6 @@
     btop
     #nix-tree
     neovim
-    tdf
-    concord-tui
     goog
     cbonsai
 

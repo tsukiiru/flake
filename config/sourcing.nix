@@ -8,5 +8,6 @@
     ".config/mango".source = ./mango;
     ".config/rofi".source = ./rofi;
     ".config/btop".source = ./btop;
+    ".config/zathura".source = ./zathura;
   };
 }
