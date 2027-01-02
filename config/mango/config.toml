@@ -167,7 +167,12 @@ global_color = 0xcbe3b3ff
 overlay_color = 0xcbe3b3ff
 
 [env]
-# "WLR_DRM_DEVICES" = "/dev/dri/card0"
+GTK_IM_MODULE="fcitx"
+QT_IM_MODULE="fcitx"
+QT_IM_MODULES="wayland;fcitx"
+SDL_IM_MODULE="fcitx"
+XMODIFIERS="@im=fcitx"
+GLFW_IM_MODULE="ibus"
 
 [bind.default]
 "SUPER+r" = "reload_config"

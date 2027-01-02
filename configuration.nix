@@ -78,6 +78,18 @@ in
     flatpak.enable = false;
     getty.autologinUser = username;
     xserver.videoDrivers = [ "nvidia" ];
+    udev = {
+      enable = true;
+      packages = [
+        (pkgs.writeTextFile {
+          name = "stupidtablet_udev";
+          text = ''
+            ENV{ID_VENDOR_ID}=="08f2",ENV{ID_MODEL_ID}=="6811",ENV{LIBINPUT_CALIBRATION_MATRIX}="0 -1 1 1 0 0"
+          ''; # calibrate the tablet to rotate 90 deg clockwise
+          destination = "/etc/udev/rules.d/99-stupidtablet.rules";
+        })
+      ];
+    };
   };
 
   environment = {

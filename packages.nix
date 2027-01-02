@@ -49,6 +49,7 @@
     ###### archive ######
     p7zip
     unzip
+    libinput
 
     ####### terminal #######
     foot

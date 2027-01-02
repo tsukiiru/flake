@@ -34,10 +34,6 @@
     }:
     let
       username = "aru";
-      overlays = with inputs; [
-        goog.overlays.default
-        mangowm.overlays.default
-      ];
     in
     {
       nixosConfigurations.${username} = nixpkgs.lib.nixosSystem {
@@ -45,11 +41,8 @@
           inherit username;
         };
         modules = [
-          {
-            nixpkgs.overlays = overlays;
-          }
           ./configuration.nix
-          (import ./overlays)
+          (import ./overlays inputs)
           home-manager.nixosModules.home-manager
           {
             home-manager = {
